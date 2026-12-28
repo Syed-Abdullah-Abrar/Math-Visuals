@@ -32,6 +32,7 @@ A visual, first-principles curriculum in Linear Algebra grounded in spatial tran
 | **13** | [`sprint_13_svd_geometry/`](sprint_13_svd_geometry/) | SVD Geometry ($A = U\Sigma V^\top$) & Polar Decomposition | MML §4.5 \| Murphy PML §7.5 \| ILA Ch. 9 | Brief, Storyboard, `scene_svd_geometry.py` (`ThreeDScene`), Tweaks & Prompts, Tests | **Completed** |
 | **14** | [`sprint_14_eckart_young_pinv/`](sprint_14_eckart_young_pinv/) | Eckart–Young Low-Rank Approximation, $A^+$ & Conditioning | MML §4.6 \| Murphy PML §7.5.3, §7.5.5 \| VMLS §11.5 | Brief, Storyboard, `scene_eckart_young_pinv.py`, Tweaks & Prompts, Tests | **Completed** |
 | **15** | [`sprint_15_least_squares_ridge/`](sprint_15_least_squares_ridge/) | Least Squares, Ridge Regularization & Constrained KKT | VMLS Ch. 12–16 \| Murphy PML §7.7.3 | Brief, Storyboard, `scene_least_squares_ridge.py`, Tweaks & Prompts, Tests | **Completed** |
+| **16** | [`sprint_16_pca_whitening/`](sprint_16_pca_whitening/) | Principal Component Analysis (PCA) & Whitening | MML §10.1–10.6 \| Murphy PML §7.4.5 | Brief, Storyboard, `scene_pca_whitening.py` (`ThreeDScene`), Tweaks & Prompts, Tests | **Completed** |
 
 ---
 
@@ -56,6 +57,7 @@ All production animations are rendered in full high-definition (1080p at 60 fps)
 | **13** | `SVDGeometryScene` | 1080p60 (91.30s) | 6.48 MB | [`animations/sprint_13_SVDGeometryScene_1080p60.mp4`](animations/sprint_13_SVDGeometryScene_1080p60.mp4) |
 | **14** | `EckartYoungPinvScene` | 1080p60 (94.70s) | 4.76 MB | [`animations/sprint_14_EckartYoungPinvScene_1080p60.mp4`](animations/sprint_14_EckartYoungPinvScene_1080p60.mp4) |
 | **15** | `LeastSquaresRidgeScene` | 1080p60 (92.40s) | 4.42 MB | [`animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4`](animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4) |
+| **16** | `PCAWhiteningScene` | 1080p60 (93.90s) | 5.07 MB | [`animations/sprint_16_PCAWhiteningScene_1080p60.mp4`](animations/sprint_16_PCAWhiteningScene_1080p60.mp4) |
 
 ---
 
@@ -134,7 +136,7 @@ Every sprint directory adheres to a strict 4-part pedagogical and engineering st
 # Activate virtual environment
 source .venv/bin/activate
 
-# Run all 1,194 automated invariant and adversarial tests across completed sprints
+# Run all 1,274 automated invariant and adversarial tests across Sprints 1–16
 pytest tests/ -v
 
 # Render Master Scenes (480p15 Preview: Interactive -pql or Headless -ql)
@@ -160,6 +162,8 @@ manim -pql linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py
 manim -ql linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
 manim -pql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
 manim -ql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
+manim -pql linear_algebra/sprint_16_pca_whitening/scene_pca_whitening.py PCAWhiteningScene
+manim -ql linear_algebra/sprint_16_pca_whitening/scene_pca_whitening.py PCAWhiteningScene
 
 # Render Production 1080p60 Scenes (Interactive -pqh or Headless -qh)
 manim -qh linear_algebra/sprint_05_norms_inner_products/scene_norms_inner_products.py NormsInnerProductsScene
@@ -180,4 +184,6 @@ manim -qh linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py 
 manim -pqh linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
 manim -qh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
 manim -pqh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
+manim -qh linear_algebra/sprint_16_pca_whitening/scene_pca_whitening.py PCAWhiteningScene
+manim -pqh linear_algebra/sprint_16_pca_whitening/scene_pca_whitening.py PCAWhiteningScene
 ```

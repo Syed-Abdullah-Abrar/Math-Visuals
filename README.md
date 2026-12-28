@@ -23,11 +23,12 @@ Intuitive, first-principles repository combining geometric visualizations, forma
    - [Sprint 13: SVD Geometry ($A = U \Sigma V^\top$) & Polar Decomposition](#sprint-13-svd-geometry-a--u-sigma-vtop--polar-decomposition)
    - [Sprint 14: Eckart–Young Low-Rank Approximation, Moore–Penrose Pseudo-Inverse & Conditioning](#sprint-14-eckartyoung-low-rank-approximation-moorepenrose-pseudo-inverse--conditioning)
    - [Sprint 15: Least Squares, Ridge Regularization & Constrained KKT Systems](#sprint-15-least-squares-ridge-regularization--constrained-kkt-systems)
+   - [Sprint 16: Principal Component Analysis (PCA) & Whitening](#sprint-16-principal-component-analysis-pca--whitening)
    - [Curated 1080p60 Production Animations](#curated-1080p60-production-animations)
    - [Key Concepts & Geometric Insights Across Sprints 5–8](#key-concepts--geometric-insights-across-sprints-58)
    - [Render & Verification Quickstart](#render--verification-quickstart)
    - [Curriculum Roadmap](#curriculum-roadmap)
-3. [Master Study Guide: How to Study Sprints 1–15](#2-master-study-guide-how-to-study-sprints-115)
+3. [Master Study Guide: How to Study Sprints 1–16](#2-master-study-guide-how-to-study-sprints-116)
 4. [Scratchpad & Prototyping](#3-scratchpad--prototyping)
 5. [Foundational Philosophy & Blueprint](#4-foundational-philosophy--blueprint)
    - [Part 1: The Core Philosophy (The Unified Field)](#part-1-the-core-philosophy-the-unified-field)
@@ -46,7 +47,7 @@ math_cs/
 ├── .gitignore                                 # Python, virtualenv, and Manim cache rules
 ├── linear_algebra/                            # 3Blue1Brown-modeled Geometric Linear Algebra curriculum
 │   ├── README.md                              # Curriculum module index & sprint roadmap
-│   ├── animations/                            # Curated production 1080p60 MP4 animations (Sprints 1–15)
+│   ├── animations/                            # Curated production 1080p60 MP4 animations (Sprints 1–16)
 │   ├── sprint_01_vectors_span/                # Sprint 1: Vectors, Linear Combinations & Span
 │   │   ├── README.md                          # Master companion guide
 │   │   ├── brief.md                           # Part 1: Geometric Consensus Brief
@@ -131,13 +132,19 @@ math_cs/
 │   │   ├── storyboard.md                      # Part 2: 4-Act Visual Storyboard
 │   │   ├── scene_eckart_young_pinv.py         # Part 3: Production ManimCE script
 │   │   └── tweaks_prompts.md                  # Part 4: Interactive Tweaks & Intuition Prompts
-│   └── sprint_15_least_squares_ridge/         # Sprint 15: Least Squares, Ridge Regularization & Constrained KKT
+│   ├── sprint_15_least_squares_ridge/         # Sprint 15: Least Squares, Ridge Regularization & Constrained KKT
+│   │   ├── README.md                          # Master companion guide
+│   │   ├── brief.md                           # Part 1: Geometric Consensus Brief
+│   │   ├── storyboard.md                      # Part 2: 4-Act Visual Storyboard
+│   │   ├── scene_least_squares_ridge.py       # Part 3: Production ManimCE script
+│   │   └── tweaks_prompts.md                  # Part 4: Interactive Tweaks & Intuition Prompts
+│   └── sprint_16_pca_whitening/               # Sprint 16: Principal Component Analysis (PCA) & Whitening
 │       ├── README.md                          # Master companion guide
 │       ├── brief.md                           # Part 1: Geometric Consensus Brief
 │       ├── storyboard.md                      # Part 2: 4-Act Visual Storyboard
-│       ├── scene_least_squares_ridge.py       # Part 3: Production ManimCE script
+│       ├── scene_pca_whitening.py             # Part 3: Production 3D ManimCE script (ThreeDScene)
 │       └── tweaks_prompts.md                  # Part 4: Interactive Tweaks & Intuition Prompts
-├── tests/                                     # 1,194-test automated invariant & adversarial verification suite
+├── tests/                                     # 1,274-test automated invariant & adversarial verification suite
 │   ├── test_sprint01_invariants.py            # Sprint 1 invariant & AST tests
 │   ├── test_adversarial_sprint1.py            # Sprint 1 numerical stress tests
 │   ├── test_sprint02_invariants.py            # Sprint 2 invariant & AST tests
@@ -160,7 +167,8 @@ math_cs/
 │   ├── test_sprint12_invariants.py            # Sprint 12 dynamical systems, power iteration & Cayley-Hamilton tests
 │   ├── test_sprint13_invariants.py            # Sprint 13 SVD geometry, 4 subspaces & Polar decomposition tests
 │   ├── test_sprint14_invariants.py            # Sprint 14 Eckart-Young, Moore-Penrose A+ & rcond tests
-│   └── test_sprint15_invariants.py            # Sprint 15 OLS, Ridge SVD filter, KKT & stacked QR tests
+│   ├── test_sprint15_invariants.py            # Sprint 15 OLS, Ridge SVD filter, KKT & stacked QR tests
+│   └── test_sprint16_invariants.py            # Sprint 16 PCA dual optimality, ZCA whitening & Gram tests
 └── scratchpad_codes/                          # Prototyping & numerical verification scripts
     └── matrix_expansion.py                    # Quadratic form expansions (symmetric vs general)
 ```
@@ -169,7 +177,7 @@ math_cs/
 
 ## 1. Linear Algebra Curriculum
 
-> **Status**: Active Curriculum (Sprints 1–15 Completed & Certified)  
+> **Status**: Active Curriculum (Sprints 1–16 Completed & Certified)  
 > **Primary References**:  
 > - *Mathematics for Machine Learning* (**MML** Ch. 2.4–2.7, Ch. 3–4, Ch. 10) — Deisenroth, Faisal, Ong (`/home/uni-kernel/brain/03_RESOURCES/Books/AI-ML/Mathematics/Mathematics for Machine Learning.pdf`)  
 > - *Introduction to Applied Linear Algebra* (**VMLS** Ch. 1, 5, 6, 7, 10) — Boyd, Vandenberghe (`/home/uni-kernel/brain/03_RESOURCES/Books/Applied mathematics/Algebra/VMLS.pdf`)  
@@ -365,6 +373,18 @@ Linear algebra operates through spatial transformations. We treat matrices not a
 
 ---
 
+### Sprint 16: Principal Component Analysis (PCA) & Whitening
+- **Location**: [`linear_algebra/sprint_16_pca_whitening/`](linear_algebra/sprint_16_pca_whitening/) ([`README.md`](linear_algebra/sprint_16_pca_whitening/README.md), [`brief.md`](linear_algebra/sprint_16_pca_whitening/brief.md), [`storyboard.md`](linear_algebra/sprint_16_pca_whitening/storyboard.md), [`scene_pca_whitening.py`](linear_algebra/sprint_16_pca_whitening/scene_pca_whitening.py), [`tweaks_prompts.md`](linear_algebra/sprint_16_pca_whitening/tweaks_prompts.md))
+- **References**: MML §10.1–10.6 | Murphy PML §7.4.5, §20.1 | Strang ILA Ch. 6 | Kreyszig §8.4
+- **Geometric Core**:
+  - Dual optimality proof in 2D: sweeping $\mathbf{u}(\theta) \in S^1$ while tracking $\operatorname{Var}(\mathbf{u}) + \operatorname{MSE}(\mathbf{u}) \equiv \operatorname{Tr}(S)$, reaching simultaneous max variance and min orthogonal error at $\mathbf{q}_1$.
+  - 3D dimensionality reduction ($\mathbb{R}^3 \to \mathbb{R}^2$) dropping a flattened ellipsoid onto $\operatorname{span}(\mathbf{q}_1, \mathbf{q}_2)$ with live Scree plot and $\operatorname{EVR}(k)$ telemetry.
+  - Contrasting PCA whitening ($W_{\text{PCA}} = \Lambda^{-1/2}Q^\top$) vs. ZCA/Mahalanobis whitening ($W_{\text{ZCA}} = Q\Lambda^{-1/2}Q^\top$) preserving spatial orientation.
+  - Uncentered SVD bias ($\frac{1}{n}X^\top X = S + \bar{\mathbf{x}}\bar{\mathbf{x}}^\top$) and the $d \gg n$ covariance blowup solved via the $n\times n$ dual Gram matrix $G = \frac{1}{n}X_c X_c^\top$.
+  - **ML / GATE Bridge**: ZCA vision/SSL whitening (Barlow Twins/VICReg), Eigenfaces $d \gg n$ Gram trick, and $\sum \lambda_i = \operatorname{Tr}(S)$ / reconstruction MSE GATE shortcuts.
+
+---
+
 ## Curated 1080p60 Production Animations
 
 All production animations are rendered in full high-definition (1080p at 60 fps) and organized in [`linear_algebra/animations/`](linear_algebra/animations/):
@@ -386,6 +406,7 @@ All production animations are rendered in full high-definition (1080p at 60 fps)
 | **13** | `SVDGeometryScene` | 1080p60 (91.30s) | 6.48 MB | [`linear_algebra/animations/sprint_13_SVDGeometryScene_1080p60.mp4`](linear_algebra/animations/sprint_13_SVDGeometryScene_1080p60.mp4) |
 | **14** | `EckartYoungPinvScene` | 1080p60 (94.70s) | 4.76 MB | [`linear_algebra/animations/sprint_14_EckartYoungPinvScene_1080p60.mp4`](linear_algebra/animations/sprint_14_EckartYoungPinvScene_1080p60.mp4) |
 | **15** | `LeastSquaresRidgeScene` | 1080p60 (92.40s) | 4.42 MB | [`linear_algebra/animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4`](linear_algebra/animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4) |
+| **16** | `PCAWhiteningScene` | 1080p60 (93.90s) | 5.07 MB | [`linear_algebra/animations/sprint_16_PCAWhiteningScene_1080p60.mp4`](linear_algebra/animations/sprint_16_PCAWhiteningScene_1080p60.mp4) |
 
 ---
 
@@ -395,7 +416,7 @@ All production animations are rendered in full high-definition (1080p at 60 fps)
 # Activate project virtual environment
 source .venv/bin/activate
 
-# Run full 1,194-test invariant & adversarial suite across completed sprints
+# Run full 1,274-test invariant & adversarial suite across Sprints 1–16
 pytest tests/ -v
 
 # Fast Preview Renders (480p15) — Interactive (-pql) or Headless (-ql)
@@ -414,6 +435,7 @@ manim -pql linear_algebra/sprint_12_dynamical_systems_power/scene_dynamical_syst
 manim -pql linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -pql linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
 manim -pql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
+manim -pql linear_algebra/sprint_16_pca_whitening/scene_pca_whitening.py PCAWhiteningScene
 # Headless 480p15 variant (use -ql instead of -pql):
 manim -ql linear_algebra/sprint_09_determinants_lu_blocks/scene_determinants_lu_blocks.py DeterminantsLUBlocksScene
 manim -ql linear_algebra/sprint_10_eigenvalues_characteristic/scene_eigenvalues_characteristic.py EigenvaluesCharacteristicScene
@@ -422,6 +444,7 @@ manim -ql linear_algebra/sprint_12_dynamical_systems_power/scene_dynamical_syste
 manim -ql linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -ql linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
 manim -ql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
+manim -ql linear_algebra/sprint_16_pca_whitening/scene_pca_whitening.py PCAWhiteningScene
 
 # Production High-Definition Renders (1080p60) — Interactive (-pqh) or Headless (-qh)
 manim -qh linear_algebra/sprint_01_vectors_span/scene_vectors_span.py VectorSpanScene
@@ -439,6 +462,7 @@ manim -qh linear_algebra/sprint_12_dynamical_systems_power/scene_dynamical_syste
 manim -qh linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -qh linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
 manim -qh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
+manim -qh linear_algebra/sprint_16_pca_whitening/scene_pca_whitening.py PCAWhiteningScene
 # Interactive 1080p60 variant (use -pqh instead of -qh):
 manim -pqh linear_algebra/sprint_09_determinants_lu_blocks/scene_determinants_lu_blocks.py DeterminantsLUBlocksScene
 manim -pqh linear_algebra/sprint_10_eigenvalues_characteristic/scene_eigenvalues_characteristic.py EigenvaluesCharacteristicScene
@@ -447,8 +471,7 @@ manim -pqh linear_algebra/sprint_12_dynamical_systems_power/scene_dynamical_syst
 manim -pqh linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -pqh linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
 manim -pqh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
-manim -pqh linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
-manim -pqh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
+manim -pqh linear_algebra/sprint_16_pca_whitening/scene_pca_whitening.py PCAWhiteningScene
 ```
 
 ---
@@ -472,10 +495,11 @@ manim -pqh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridg
 | **13** | **SVD Geometry ($A = U\Sigma V^\top$) & Polar ($QP$)** | Sphere-to-ellipsoid $V^\top \to \Sigma \to U$, 4 subspaces, 3D collapse, $A=QP$ | MML §4.5, Murphy PML §7.5, ILA Ch. 9 | **Completed** |
 | **14** | **Eckart–Young, Pseudo-Inverse & Conditioning** | Rank-1 outer-product sum, optimal $A_k$, LoRA, $A^+$, $\kappa_2(A)$ & `rcond` | MML §4.6, Murphy PML §7.5.3–7.5.5, VMLS §11.5 | **Completed** |
 | **15** | **Least Squares, Ridge & Constrained KKT** | Residual orthogonality, SVD filter $\phi_i(\lambda)$, KKT tangency, stacked QR | VMLS Ch. 12–16, Murphy PML §7.7.3 | **Completed** |
+| **16** | **Principal Component Analysis (PCA) & Whitening** | Dual optimality $\operatorname{Var}+\operatorname{MSE}=\operatorname{Tr}(S)$, 3D scree, ZCA vs PCA, Gram trick | MML §10.1–10.6, Murphy PML §7.4.5 | **Completed** |
 
 ---
 
-## 2. Master Study Guide: How to Study Sprints 1–15
+## 2. Master Study Guide: How to Study Sprints 1–16
 
 To achieve 90%+ geometric and analytical mastery across GATE CS/DA and Frontier ML, study each sprint using this **5-Phase Active Loop** rather than passively reading textbooks or watching videos:
 
@@ -489,7 +513,7 @@ To achieve 90%+ geometric and analytical mastery across GATE CS/DA and Frontier 
 ### Phase 2: Targeted Multi-Book Triangulation (35 mins)
 Use the **Canonical Textbook Cross-Reference Matrix** in each sprint's `README.md` to read the exact sections in a deliberate sequence:
 1. **Immersive Linear Algebra (ILA — Interactive Browser)**:
-   - Open `https://immersivemath.com/ila/tableofcontents.html` first. Drag the interactive vector tips in the browser figures to feel the spatial sensitivity before reading formal proofs (Ch. 1–2 for Sprint 1, Ch. 6 for Sprints 2, 4, 8; Ch. 3 for Sprints 5–6; Ch. 7 for Sprint 6–7).
+   - Open `https://immersivemath.com/ila/tableofcontents.html` first. Drag the interactive vector tips in the browser figures to feel the spatial sensitivity before reading formal proofs (Ch. 1–2 for Sprint 1, Ch. 6 for Sprints 2, 4, 8, 16; Ch. 3 for Sprints 5–6; Ch. 7 for Sprints 6–7, 9; Ch. 9 for Sprints 10, 13).
 2. **Boyd & Vandenberghe (`VMLS.pdf`)**:
    - Read for **applied intuition, block-matrix mechanics, and least-squares optimization**:
      - Ch. 1 & 5: Vectors, linear combinations, span (Sprint 1)
@@ -497,21 +521,19 @@ Use the **Canonical Textbook Cross-Reference Matrix** in each sprint's `README.m
      - Ch. 10: Column and null space, inverse systems (Sprint 3)
      - Ch. 6, 10: Coordinate basis changes (Sprint 4)
      - Ch. 3–4: Norms, distances, inner products, angles, Cauchy-Schwarz (Sprint 5)
-     - Ch. 11–12: Least squares, orthogonal projections, normal equations (Sprint 6)
+     - Ch. 11–12: Least squares, orthogonal projections, normal equations, pseudo-inverse (Sprints 6, 14)
      - Ch. 5.4, 10.4, 11.4: Gram-Schmidt orthonormalization, QR factorization (Sprint 7)
      - Ch. 6: Orthogonal transformations, rotations, reflections (Sprint 8)
+     - Ch. 9: Linear dynamical systems, Markov chains, power iteration (Sprint 12)
+     - Ch. 12–16: Data fitting, Ridge multi-objective trade-off, stacked QR, KKT constrained least squares (Sprint 15)
 3. **Deisenroth, Faisal & Ong (`Mathematics for Machine Learning.pdf`)**:
    - Read for **rigorous definitions, vector space geometry, and Frontier ML connections**:
-     - §2.4: Vector spaces, linear independence, basis (Sprint 1)
-     - §2.5–2.7: Linear mappings, matrix representations (Sprint 2)
-     - §2.5–2.7: Image, kernel, rank-nullity (Sprint 3)
-     - §2.7.2: Basis change commutative diagrams (Sprint 4)
-     - §3.1–3.3: Norms, inner products, lengths, angles, Cauchy-Schwarz (Sprint 5)
-     - §3.8: Orthogonal projections onto lines and general subspaces (Sprint 6)
-     - §3.8.3: Gram-Schmidt orthonormalization (Sprint 7)
-     - §3.9: Orthogonal matrices, rotations, transformations (Sprint 8)
-4. **Kreyszig (10th Ed. Ch. 7–8, 20.9) & B.S. Grewal (Ch. 2)**:
-   - Read for **theorems, rank-nullity proofs, QR numerical methods, and GATE CS/DA PYQ archetypes**.
+     - §2.4–2.7: Vector spaces, linear mappings, image/kernel, basis change (Sprints 1–4)
+     - §3.1–3.9: Norms, inner products, orthogonal projections, Gram-Schmidt, orthogonal matrices (Sprints 5–8)
+     - §4.1–4.6: Determinants, eigenvalues, spectral theorem, Cholesky, SVD, Eckart–Young matrix approximation (Sprints 9–14)
+     - §10.1–10.6: Principal Component Analysis, reconstruction error, high-dimensional $d \gg n$ Gram PCA (Sprint 16)
+4. **Murphy (*Probabilistic Machine Learning*) & Kreyszig (10th Ed. Ch. 7–8, 20) & B.S. Grewal (Ch. 2)**:
+   - Read Murphy PML §7.3–7.7 for Schur complements, `slogdet`, Rayleigh quotient, SVD/Polar, `pinv`, Ridge SVD filters, and ZCA vs. PCA whitening; Kreyszig & Grewal for theorems, Gershgorin disks, QR iteration, and GATE CS/DA PYQ archetypes.
 
 ### Phase 3: Break the Code via `tweaks_prompts.md` (25 mins)
 Never treat `scene_*.py` as read-only. Open `tweaks_prompts.md` in the sprint folder:
@@ -522,7 +544,7 @@ Never treat `scene_*.py` as read-only. Open `tweaks_prompts.md` in the sprint fo
    - Write down your geometric + algebraic answer first, then run the embedded NumPy verification snippet in `tweaks_prompts.md` to check your derivation against exact floating-point output.
 
 ### Phase 4: Read the Test Suite as Executable Theorems (15 mins)
-Open `tests/test_sprint0X_invariants.py` and `tests/test_adversarial_sprintX.py`:
+Open `tests/test_sprint0X_invariants.py`, `tests/test_sprintXX_invariants.py`, and `tests/test_adversarial_sprintX.py`:
 - Every `test_*` function is a **machine-verified mathematical theorem** (e.g., verifying $P^2 = P$ and $P^\top = P$ across thousands of random projections, $A^\top A = R^\top R$, or $Q^\top Q = I$).
 - Run `pytest tests/test_sprint0X_invariants.py -v` and read how mathematical invariants translate into `np.allclose` assertions.
 
