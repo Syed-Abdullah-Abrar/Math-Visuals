@@ -29,6 +29,7 @@ A visual, first-principles curriculum in Linear Algebra grounded in spatial tran
 | **10** | [`sprint_10_eigenvalues_characteristic/`](sprint_10_eigenvalues_characteristic/) | Eigenvalues, Characteristic Polynomial & Spectral Stability | MML §4.2 \| Murphy PML §7.4 \| ILA Ch. 9 | Brief, Storyboard, `scene_eigenvalues_characteristic.py`, Tweaks & Prompts, Tests | **Completed** |
 | **11** | [`sprint_11_spectral_rayleigh_cholesky/`](sprint_11_spectral_rayleigh_cholesky/) | Spectral Theorem, Rayleigh Quotient & Cholesky Factorization | MML §4.2–4.4 \| Murphy PML §7.4, §7.6.3 \| Kreyszig §8.4 | Brief, Storyboard, `scene_spectral_rayleigh_cholesky.py` (`ThreeDScene`), Tweaks & Prompts, Tests | **Completed** |
 | **13** | [`sprint_13_svd_geometry/`](sprint_13_svd_geometry/) | SVD Geometry ($A = U\Sigma V^\top$) & Polar Decomposition | MML §4.5 \| Murphy PML §7.5 \| ILA Ch. 9 | Brief, Storyboard, `scene_svd_geometry.py` (`ThreeDScene`), Tweaks & Prompts, Tests | **Completed** |
+| **14** | [`sprint_14_eckart_young_pinv/`](sprint_14_eckart_young_pinv/) | Eckart–Young Low-Rank Approximation, $A^+$ & Conditioning | MML §4.6 \| Murphy PML §7.5.3, §7.5.5 \| VMLS §11.5 | Brief, Storyboard, `scene_eckart_young_pinv.py`, Tweaks & Prompts, Tests | **Completed** |
 | **15** | [`sprint_15_least_squares_ridge/`](sprint_15_least_squares_ridge/) | Least Squares, Ridge Regularization & Constrained KKT | VMLS Ch. 12–16 \| Murphy PML §7.7.3 | Brief, Storyboard, `scene_least_squares_ridge.py`, Tweaks & Prompts, Tests | **Completed** |
 
 ---
@@ -51,6 +52,7 @@ All production animations are rendered in full high-definition (1080p at 60 fps)
 | **10** | `EigenvaluesCharacteristicScene` | 1080p60 (94.18s) | 5.50 MB | [`animations/sprint_10_EigenvaluesCharacteristicScene_1080p60.mp4`](animations/sprint_10_EigenvaluesCharacteristicScene_1080p60.mp4) |
 | **11** | `SpectralRayleighCholeskyScene` | 1080p60 (93.20s) | 5.44 MB | [`animations/sprint_11_SpectralRayleighCholeskyScene_1080p60.mp4`](animations/sprint_11_SpectralRayleighCholeskyScene_1080p60.mp4) |
 | **13** | `SVDGeometryScene` | 1080p60 (91.30s) | 6.48 MB | [`animations/sprint_13_SVDGeometryScene_1080p60.mp4`](animations/sprint_13_SVDGeometryScene_1080p60.mp4) |
+| **14** | `EckartYoungPinvScene` | 1080p60 (94.70s) | 4.76 MB | [`animations/sprint_14_EckartYoungPinvScene_1080p60.mp4`](animations/sprint_14_EckartYoungPinvScene_1080p60.mp4) |
 | **15** | `LeastSquaresRidgeScene` | 1080p60 (92.40s) | 4.42 MB | [`animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4`](animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4) |
 
 ---
@@ -130,7 +132,7 @@ Every sprint directory adheres to a strict 4-part pedagogical and engineering st
 # Activate virtual environment
 source .venv/bin/activate
 
-# Run all 1,031 automated invariant and adversarial tests across completed sprints
+# Run all 1,114 automated invariant and adversarial tests across completed sprints
 pytest tests/ -v
 
 # Render Master Scenes (480p15 Preview: Interactive -pql or Headless -ql)
@@ -150,6 +152,8 @@ manim -pql linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_ra
 manim -ql linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
 manim -pql linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -ql linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
+manim -pql linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
+manim -ql linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
 manim -pql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
 manim -ql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
 
@@ -166,6 +170,8 @@ manim -qh linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_ray
 manim -pqh linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
 manim -qh linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -pqh linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
+manim -qh linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
+manim -pqh linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
 manim -qh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
 manim -pqh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
 ```
