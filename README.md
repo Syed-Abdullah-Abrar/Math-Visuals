@@ -17,6 +17,7 @@ Intuitive, first-principles repository combining geometric visualizations, forma
    - [Sprint 7: Gram-Schmidt Orthonormalization & $QR$ Decomposition](#sprint-7-gram-schmidt-orthonormalization--qr-decomposition)
    - [Sprint 8: Orthogonal Matrices, Rotations ($SO(n)$) & Givens/Householder](#sprint-8-orthogonal-matrices-rotations-son--givenshouseholder)
    - [Sprint 9: Determinants, $A = LU$, Block Matrices & `slogdet`](#sprint-9-determinants-a--lu-block-matrices--slogdet)
+   - [Sprint 10: Eigenvalues, Characteristic Polynomial & Spectral Stability](#sprint-10-eigenvalues-characteristic-polynomial--spectral-stability)
    - [Sprint 11: Spectral Theorem, Rayleigh Quotient & Cholesky Factorization](#sprint-11-spectral-theorem-rayleigh-quotient--cholesky-factorization)
    - [Sprint 13: SVD Geometry ($A = U \Sigma V^\top$) & Polar Decomposition](#sprint-13-svd-geometry-a--u-sigma-vtop--polar-decomposition)
    - [Sprint 15: Least Squares, Ridge Regularization & Constrained KKT Systems](#sprint-15-least-squares-ridge-regularization--constrained-kkt-systems)
@@ -24,7 +25,7 @@ Intuitive, first-principles repository combining geometric visualizations, forma
    - [Key Concepts & Geometric Insights Across Sprints 5–8](#key-concepts--geometric-insights-across-sprints-58)
    - [Render & Verification Quickstart](#render--verification-quickstart)
    - [Curriculum Roadmap](#curriculum-roadmap)
-3. [Master Study Guide: How to Study Sprints 1–9, 11, 13, 15](#2-master-study-guide-how-to-study-sprints-19-11-13-15)
+3. [Master Study Guide: How to Study Sprints 1–11, 13, 15](#2-master-study-guide-how-to-study-sprints-111-13-15)
 4. [Scratchpad & Prototyping](#3-scratchpad--prototyping)
 5. [Foundational Philosophy & Blueprint](#4-foundational-philosophy--blueprint)
    - [Part 1: The Core Philosophy (The Unified Field)](#part-1-the-core-philosophy-the-unified-field)
@@ -43,7 +44,7 @@ math_cs/
 ├── .gitignore                                 # Python, virtualenv, and Manim cache rules
 ├── linear_algebra/                            # 3Blue1Brown-modeled Geometric Linear Algebra curriculum
 │   ├── README.md                              # Curriculum module index & sprint roadmap
-│   ├── animations/                            # Curated production 1080p60 MP4 animations (Sprints 1–9, 11, 13, 15)
+│   ├── animations/                            # Curated production 1080p60 MP4 animations (Sprints 1–11, 13, 15)
 │   ├── sprint_01_vectors_span/                # Sprint 1: Vectors, Linear Combinations & Span
 │   │   ├── README.md                          # Master companion guide
 │   │   ├── brief.md                           # Part 1: Geometric Consensus Brief
@@ -98,6 +99,12 @@ math_cs/
 │   │   ├── storyboard.md                      # Part 2: 4-Act Visual Storyboard
 │   │   ├── scene_determinants_lu_blocks.py    # Part 3: Production 3D ManimCE script (ThreeDScene)
 │   │   └── tweaks_prompts.md                  # Part 4: Interactive Tweaks & Intuition Prompts
+│   ├── sprint_10_eigenvalues_characteristic/  # Sprint 10: Eigenvalues, Characteristic Polynomial & Stability
+│   │   ├── README.md                          # Master companion guide
+│   │   ├── brief.md                           # Part 1: Geometric Consensus Brief
+│   │   ├── storyboard.md                      # Part 2: 4-Act Visual Storyboard
+│   │   ├── scene_eigenvalues_characteristic.py # Part 3: Production ManimCE script
+│   │   └── tweaks_prompts.md                  # Part 4: Interactive Tweaks & Intuition Prompts
 │   ├── sprint_11_spectral_rayleigh_cholesky/# Sprint 11: Spectral Theorem, Rayleigh Quotient & Cholesky
 │   │   ├── README.md                          # Master companion guide
 │   │   ├── brief.md                           # Part 1: Geometric Consensus Brief
@@ -116,7 +123,7 @@ math_cs/
 │       ├── storyboard.md                      # Part 2: 4-Act Visual Storyboard
 │       ├── scene_least_squares_ridge.py       # Part 3: Production ManimCE script
 │       └── tweaks_prompts.md                  # Part 4: Interactive Tweaks & Intuition Prompts
-├── tests/                                     # 941-test automated invariant & adversarial verification suite
+├── tests/                                     # 1,031-test automated invariant & adversarial verification suite
 │   ├── test_sprint01_invariants.py            # Sprint 1 invariant & AST tests
 │   ├── test_adversarial_sprint1.py            # Sprint 1 numerical stress tests
 │   ├── test_sprint02_invariants.py            # Sprint 2 invariant & AST tests
@@ -134,6 +141,7 @@ math_cs/
 │   ├── test_sprint08_invariants.py            # Sprint 8 isometry & Cartan-Dieudonné theorem tests
 │   ├── test_adversarial_sprint8.py            # Sprint 8 3D non-commutativity & Householder sign tests
 │   ├── test_sprint09_invariants.py            # Sprint 9 determinants, PA=LU, Schur & slogdet tests
+│   ├── test_sprint10_invariants.py            # Sprint 10 eigenvalues, Wilkinson & Gershgorin disk tests
 │   ├── test_sprint11_invariants.py            # Sprint 11 Spectral Theorem, Rayleigh quotient & Cholesky tests
 │   ├── test_sprint13_invariants.py            # Sprint 13 SVD geometry, 4 subspaces & Polar decomposition tests
 │   └── test_sprint15_invariants.py            # Sprint 15 OLS, Ridge SVD filter, KKT & stacked QR tests
@@ -145,7 +153,7 @@ math_cs/
 
 ## 1. Linear Algebra Curriculum
 
-> **Status**: Active Curriculum (Sprints 1–9, 11, 13, 15 Completed & Certified)  
+> **Status**: Active Curriculum (Sprints 1–11, 13, 15 Completed & Certified)  
 > **Primary References**:  
 > - *Mathematics for Machine Learning* (**MML** Ch. 2.4–2.7, Ch. 3–4, Ch. 10) — Deisenroth, Faisal, Ong (`/home/uni-kernel/brain/03_RESOURCES/Books/AI-ML/Mathematics/Mathematics for Machine Learning.pdf`)  
 > - *Introduction to Applied Linear Algebra* (**VMLS** Ch. 1, 5, 6, 7, 10) — Boyd, Vandenberghe (`/home/uni-kernel/brain/03_RESOURCES/Books/Applied mathematics/Algebra/VMLS.pdf`)  
@@ -270,6 +278,18 @@ Linear algebra operates through spatial transformations. We treat matrices not a
 
 ---
 
+### Sprint 10: Eigenvalues, Characteristic Polynomial & Spectral Stability
+- **Location**: [`linear_algebra/sprint_10_eigenvalues_characteristic/`](linear_algebra/sprint_10_eigenvalues_characteristic/) ([`README.md`](linear_algebra/sprint_10_eigenvalues_characteristic/README.md), [`brief.md`](linear_algebra/sprint_10_eigenvalues_characteristic/brief.md), [`storyboard.md`](linear_algebra/sprint_10_eigenvalues_characteristic/storyboard.md), [`scene_eigenvalues_characteristic.py`](linear_algebra/sprint_10_eigenvalues_characteristic/scene_eigenvalues_characteristic.py), [`tweaks_prompts.md`](linear_algebra/sprint_10_eigenvalues_characteristic/tweaks_prompts.md))
+- **References**: MML §4.2 | Murphy PML §7.4.1–7.4.2 | ILA Ch. 9 | Kreyszig §8.1–8.2, §20.7–20.9
+- **Geometric Core**:
+  - 360° collinearity radar $\mathbf{u}(\theta) \in S^1$ tracking $A\mathbf{u}$ and $\angle(\mathbf{u}, A\mathbf{u})$, locking gold eigenlines where $A\mathbf{v} = \lambda\mathbf{v}$.
+  - Live grid crush $(A - \lambda I)$ synchronized with $p(\lambda) = \det(A - \lambda I)$, releasing $\mathcal{N}(A - \lambda I)$ exclusively at roots $\lambda_i$.
+  - Three spectral regimes: distinct real diagonalizable, pure rotation $e^{\pm i\theta} \in \mathbb{C}$, and defective shear ($\text{AM}=2 > \text{GM}=1$).
+  - Wilkinson degree-20 $2^{-23}$ root explosion into $\mathbb{C}$ vs. Gershgorin disk trapping and orthogonally stable QR iteration ($A_{k+1} = R_k Q_k$).
+  - **ML / GATE Bridge**: Householder Hessenberg + QR stability, Jacobian spectral radius in RNNs/Neural ODEs, and $\operatorname{Tr}$/$\det$/rank-1 $\mathbf{u}\mathbf{v}^\top$ GATE shortcuts.
+
+---
+
 ### Sprint 11: Spectral Theorem, Rayleigh Quotient & Cholesky Factorization
 - **Location**: [`linear_algebra/sprint_11_spectral_rayleigh_cholesky/`](linear_algebra/sprint_11_spectral_rayleigh_cholesky/) ([`README.md`](linear_algebra/sprint_11_spectral_rayleigh_cholesky/README.md), [`brief.md`](linear_algebra/sprint_11_spectral_rayleigh_cholesky/brief.md), [`storyboard.md`](linear_algebra/sprint_11_spectral_rayleigh_cholesky/storyboard.md), [`scene_spectral_rayleigh_cholesky.py`](linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py), [`tweaks_prompts.md`](linear_algebra/sprint_11_spectral_rayleigh_cholesky/tweaks_prompts.md))
 - **References**: MML §4.2–4.4 | Murphy PML §7.4, §7.6.3 | Kreyszig §8.4, §20.2
@@ -320,6 +340,7 @@ All production animations are rendered in full high-definition (1080p at 60 fps)
 | **07** | `GramSchmidtQRScene` | 1080p60 (43.90s) | 2.36 MB | [`linear_algebra/animations/sprint_07_GramSchmidtQRScene_1080p60.mp4`](linear_algebra/animations/sprint_07_GramSchmidtQRScene_1080p60.mp4) |
 | **08** | `OrthogonalRotationsScene` | 1080p60 (57.75s) | 4.05 MB | [`linear_algebra/animations/sprint_08_OrthogonalRotationsScene_1080p60.mp4`](linear_algebra/animations/sprint_08_OrthogonalRotationsScene_1080p60.mp4) |
 | **09** | `DeterminantsLUBlocksScene` | 1080p60 (95.40s) | 5.52 MB | [`linear_algebra/animations/sprint_09_DeterminantsLUBlocksScene_1080p60.mp4`](linear_algebra/animations/sprint_09_DeterminantsLUBlocksScene_1080p60.mp4) |
+| **10** | `EigenvaluesCharacteristicScene` | 1080p60 (94.18s) | 5.50 MB | [`linear_algebra/animations/sprint_10_EigenvaluesCharacteristicScene_1080p60.mp4`](linear_algebra/animations/sprint_10_EigenvaluesCharacteristicScene_1080p60.mp4) |
 | **11** | `SpectralRayleighCholeskyScene` | 1080p60 (93.20s) | 5.44 MB | [`linear_algebra/animations/sprint_11_SpectralRayleighCholeskyScene_1080p60.mp4`](linear_algebra/animations/sprint_11_SpectralRayleighCholeskyScene_1080p60.mp4) |
 | **13** | `SVDGeometryScene` | 1080p60 (91.30s) | 6.48 MB | [`linear_algebra/animations/sprint_13_SVDGeometryScene_1080p60.mp4`](linear_algebra/animations/sprint_13_SVDGeometryScene_1080p60.mp4) |
 | **15** | `LeastSquaresRidgeScene` | 1080p60 (92.40s) | 4.42 MB | [`linear_algebra/animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4`](linear_algebra/animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4) |
@@ -332,7 +353,7 @@ All production animations are rendered in full high-definition (1080p at 60 fps)
 # Activate project virtual environment
 source .venv/bin/activate
 
-# Run full 941-test invariant & adversarial suite across completed sprints
+# Run full 1,031-test invariant & adversarial suite across completed sprints
 pytest tests/ -v
 
 # Fast Preview Renders (480p15) — Interactive (-pql) or Headless (-ql)
@@ -345,11 +366,13 @@ manim -pql linear_algebra/sprint_06_orthogonal_projections/scene_orthogonal_proj
 manim -pql linear_algebra/sprint_07_gram_schmidt_qr/scene_gram_schmidt_qr.py GramSchmidtQRScene
 manim -pql linear_algebra/sprint_08_orthogonal_matrices_rotations/scene_orthogonal_matrices_rotations.py OrthogonalRotationsScene
 manim -pql linear_algebra/sprint_09_determinants_lu_blocks/scene_determinants_lu_blocks.py DeterminantsLUBlocksScene
+manim -pql linear_algebra/sprint_10_eigenvalues_characteristic/scene_eigenvalues_characteristic.py EigenvaluesCharacteristicScene
 manim -pql linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
 manim -pql linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -pql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
 # Headless 480p15 variant (use -ql instead of -pql):
 manim -ql linear_algebra/sprint_09_determinants_lu_blocks/scene_determinants_lu_blocks.py DeterminantsLUBlocksScene
+manim -ql linear_algebra/sprint_10_eigenvalues_characteristic/scene_eigenvalues_characteristic.py EigenvaluesCharacteristicScene
 manim -ql linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
 manim -ql linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -ql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
@@ -364,11 +387,13 @@ manim -qh linear_algebra/sprint_06_orthogonal_projections/scene_orthogonal_proje
 manim -qh linear_algebra/sprint_07_gram_schmidt_qr/scene_gram_schmidt_qr.py GramSchmidtQRScene
 manim -qh linear_algebra/sprint_08_orthogonal_matrices_rotations/scene_orthogonal_matrices_rotations.py OrthogonalRotationsScene
 manim -qh linear_algebra/sprint_09_determinants_lu_blocks/scene_determinants_lu_blocks.py DeterminantsLUBlocksScene
+manim -qh linear_algebra/sprint_10_eigenvalues_characteristic/scene_eigenvalues_characteristic.py EigenvaluesCharacteristicScene
 manim -qh linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
 manim -qh linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -qh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
 # Interactive 1080p60 variant (use -pqh instead of -qh):
 manim -pqh linear_algebra/sprint_09_determinants_lu_blocks/scene_determinants_lu_blocks.py DeterminantsLUBlocksScene
+manim -pqh linear_algebra/sprint_10_eigenvalues_characteristic/scene_eigenvalues_characteristic.py EigenvaluesCharacteristicScene
 manim -pqh linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
 manim -pqh linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -pqh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
@@ -389,13 +414,14 @@ manim -pqh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridg
 | **07** | **Gram-Schmidt Orthonormalization & $QR$** | Sequential shadow stripping in 3D, $A = QR$, volume conservation $\prod R_{ii}$ | MML §3.8.3, VMLS Ch. 5.4, 10.4, Kreyszig §20.9 | **Completed** |
 | **08** | **Orthogonal Matrices & Rotations ($SO(n)$)** | Rigid isometries, proper vs improper reflections, Cartan–Dieudonné, RoPE | MML §3.9, ILA Ch. 6, Kreyszig §8.3 | **Completed** |
 | **09** | **Determinants, $A=LU$, Blocks & `slogdet`** | Signed area/volume, $L$ shear vs $U$ scale, Schur complement, `slogdet` | MML §4.1, Murphy PML §7.3, ILA Ch. 7 | **Completed** |
+| **10** | **Eigenvalues, Characteristic Poly & Stability** | 360° radar, $(A-\lambda I)$ crush, complex/defective regimes, Wilkinson & QR | MML §4.2, Murphy PML §7.4, Kreyszig §8.1–8.2 | **Completed** |
 | **11** | **Spectral Theorem, Rayleigh & Cholesky** | Orthogonal eigenbasis, 3D quadratic forms, Courant–Fischer, $LL^\top$ + jitter | MML §4.2–4.4, Murphy PML §7.4, §7.6.3 | **Completed** |
 | **13** | **SVD Geometry ($A = U\Sigma V^\top$) & Polar ($QP$)** | Sphere-to-ellipsoid $V^\top \to \Sigma \to U$, 4 subspaces, 3D collapse, $A=QP$ | MML §4.5, Murphy PML §7.5, ILA Ch. 9 | **Completed** |
 | **15** | **Least Squares, Ridge & Constrained KKT** | Residual orthogonality, SVD filter $\phi_i(\lambda)$, KKT tangency, stacked QR | VMLS Ch. 12–16, Murphy PML §7.7.3 | **Completed** |
 
 ---
 
-## 2. Master Study Guide: How to Study Sprints 1–9, 11, 13, 15
+## 2. Master Study Guide: How to Study Sprints 1–11, 13, 15
 
 To achieve 90%+ geometric and analytical mastery across GATE CS/DA and Frontier ML, study each sprint using this **5-Phase Active Loop** rather than passively reading textbooks or watching videos:
 
