@@ -25,6 +25,7 @@ A visual, first-principles curriculum in Linear Algebra grounded in spatial tran
 | **06** | [`sprint_06_orthogonal_projections/`](sprint_06_orthogonal_projections/) | Orthogonal Projections onto Lines & Subspaces | MML §3.8 \| ILA Ch. 3, 6 \| VMLS Ch. 11–12 | Brief, Storyboard, `scene_orthogonal_projections.py` (`ThreeDScene`), Tweaks & Prompts, Tests | **Completed** |
 | **07** | [`sprint_07_gram_schmidt_qr/`](sprint_07_gram_schmidt_qr/) | Gram-Schmidt Orthonormalization & $QR$ Decomposition | MML §3.8.3 \| VMLS Ch. 5.4, 10.4, 11.4 \| Kreyszig §20.9 | Brief, Storyboard, `scene_gram_schmidt_qr.py` (`ThreeDScene`), Tweaks & Prompts, Tests | **Completed** |
 | **08** | [`sprint_08_orthogonal_matrices_rotations/`](sprint_08_orthogonal_matrices_rotations/) | Orthogonal Matrices, Rotations ($SO(n)$) & Givens/Householder | MML §3.9 \| ILA Ch. 6 \| Kreyszig §8.3 | Brief, Storyboard, `scene_orthogonal_matrices_rotations.py`, Tweaks & Prompts, Tests | **Completed** |
+| **11** | [`sprint_11_spectral_rayleigh_cholesky/`](sprint_11_spectral_rayleigh_cholesky/) | Spectral Theorem, Rayleigh Quotient & Cholesky Factorization | MML §4.2–4.4 \| Murphy PML §7.4, §7.6.3 \| Kreyszig §8.4 | Brief, Storyboard, `scene_spectral_rayleigh_cholesky.py` (`ThreeDScene`), Tweaks & Prompts, Tests | **Completed** |
 | **13** | [`sprint_13_svd_geometry/`](sprint_13_svd_geometry/) | SVD Geometry ($A = U\Sigma V^\top$) & Polar Decomposition | MML §4.5 \| Murphy PML §7.5 \| ILA Ch. 9 | Brief, Storyboard, `scene_svd_geometry.py` (`ThreeDScene`), Tweaks & Prompts, Tests | **Completed** |
 | **15** | [`sprint_15_least_squares_ridge/`](sprint_15_least_squares_ridge/) | Least Squares, Ridge Regularization & Constrained KKT | VMLS Ch. 12–16 \| Murphy PML §7.7.3 | Brief, Storyboard, `scene_least_squares_ridge.py`, Tweaks & Prompts, Tests | **Completed** |
 
@@ -44,6 +45,7 @@ All production animations are rendered in full high-definition (1080p at 60 fps)
 | **06** | `OrthogonalProjectionsScene` | 1080p60 (69.65s) | 6.53 MB | [`animations/sprint_06_OrthogonalProjectionsScene_1080p60.mp4`](animations/sprint_06_OrthogonalProjectionsScene_1080p60.mp4) |
 | **07** | `GramSchmidtQRScene` | 1080p60 (43.90s) | 2.36 MB | [`animations/sprint_07_GramSchmidtQRScene_1080p60.mp4`](animations/sprint_07_GramSchmidtQRScene_1080p60.mp4) |
 | **08** | `OrthogonalRotationsScene` | 1080p60 (57.75s) | 4.05 MB | [`animations/sprint_08_OrthogonalRotationsScene_1080p60.mp4`](animations/sprint_08_OrthogonalRotationsScene_1080p60.mp4) |
+| **11** | `SpectralRayleighCholeskyScene` | 1080p60 (93.20s) | 5.44 MB | [`animations/sprint_11_SpectralRayleighCholeskyScene_1080p60.mp4`](animations/sprint_11_SpectralRayleighCholeskyScene_1080p60.mp4) |
 | **13** | `SVDGeometryScene` | 1080p60 (91.30s) | 6.48 MB | [`animations/sprint_13_SVDGeometryScene_1080p60.mp4`](animations/sprint_13_SVDGeometryScene_1080p60.mp4) |
 | **15** | `LeastSquaresRidgeScene` | 1080p60 (92.40s) | 4.42 MB | [`animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4`](animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4) |
 
@@ -124,7 +126,7 @@ Every sprint directory adheres to a strict 4-part pedagogical and engineering st
 # Activate virtual environment
 source .venv/bin/activate
 
-# Run all 771 automated invariant and adversarial tests across completed sprints
+# Run all 851 automated invariant and adversarial tests across completed sprints
 pytest tests/ -v
 
 # Render Master Scenes (480p15 Preview: Interactive -pql or Headless -ql)
@@ -136,6 +138,8 @@ manim -pql linear_algebra/sprint_05_norms_inner_products/scene_norms_inner_produ
 manim -pql linear_algebra/sprint_06_orthogonal_projections/scene_orthogonal_projections.py OrthogonalProjectionsScene
 manim -pql linear_algebra/sprint_07_gram_schmidt_qr/scene_gram_schmidt_qr.py GramSchmidtQRScene
 manim -pql linear_algebra/sprint_08_orthogonal_matrices_rotations/scene_orthogonal_matrices_rotations.py OrthogonalRotationsScene
+manim -pql linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
+manim -ql linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
 manim -pql linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -ql linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -pql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
@@ -146,6 +150,8 @@ manim -qh linear_algebra/sprint_05_norms_inner_products/scene_norms_inner_produc
 manim -qh linear_algebra/sprint_06_orthogonal_projections/scene_orthogonal_projections.py OrthogonalProjectionsScene
 manim -qh linear_algebra/sprint_07_gram_schmidt_qr/scene_gram_schmidt_qr.py GramSchmidtQRScene
 manim -qh linear_algebra/sprint_08_orthogonal_matrices_rotations/scene_orthogonal_matrices_rotations.py OrthogonalRotationsScene
+manim -qh linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
+manim -pqh linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
 manim -qh linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -pqh linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -qh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
