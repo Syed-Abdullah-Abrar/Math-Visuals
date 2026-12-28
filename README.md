@@ -19,6 +19,7 @@ Intuitive, first-principles repository combining geometric visualizations, forma
    - [Sprint 9: Determinants, $A = LU$, Block Matrices & `slogdet`](#sprint-9-determinants-a--lu-block-matrices--slogdet)
    - [Sprint 10: Eigenvalues, Characteristic Polynomial & Spectral Stability](#sprint-10-eigenvalues-characteristic-polynomial--spectral-stability)
    - [Sprint 11: Spectral Theorem, Rayleigh Quotient & Cholesky Factorization](#sprint-11-spectral-theorem-rayleigh-quotient--cholesky-factorization)
+   - [Sprint 12: Dynamical Systems, Power Iteration & Cayley–Hamilton](#sprint-12-dynamical-systems-power-iteration--cayleyhamilton)
    - [Sprint 13: SVD Geometry ($A = U \Sigma V^\top$) & Polar Decomposition](#sprint-13-svd-geometry-a--u-sigma-vtop--polar-decomposition)
    - [Sprint 14: Eckart–Young Low-Rank Approximation, Moore–Penrose Pseudo-Inverse & Conditioning](#sprint-14-eckartyoung-low-rank-approximation-moorepenrose-pseudo-inverse--conditioning)
    - [Sprint 15: Least Squares, Ridge Regularization & Constrained KKT Systems](#sprint-15-least-squares-ridge-regularization--constrained-kkt-systems)
@@ -26,7 +27,7 @@ Intuitive, first-principles repository combining geometric visualizations, forma
    - [Key Concepts & Geometric Insights Across Sprints 5–8](#key-concepts--geometric-insights-across-sprints-58)
    - [Render & Verification Quickstart](#render--verification-quickstart)
    - [Curriculum Roadmap](#curriculum-roadmap)
-3. [Master Study Guide: How to Study Sprints 1–11, 13–15](#2-master-study-guide-how-to-study-sprints-111-1315)
+3. [Master Study Guide: How to Study Sprints 1–15](#2-master-study-guide-how-to-study-sprints-115)
 4. [Scratchpad & Prototyping](#3-scratchpad--prototyping)
 5. [Foundational Philosophy & Blueprint](#4-foundational-philosophy--blueprint)
    - [Part 1: The Core Philosophy (The Unified Field)](#part-1-the-core-philosophy-the-unified-field)
@@ -45,7 +46,7 @@ math_cs/
 ├── .gitignore                                 # Python, virtualenv, and Manim cache rules
 ├── linear_algebra/                            # 3Blue1Brown-modeled Geometric Linear Algebra curriculum
 │   ├── README.md                              # Curriculum module index & sprint roadmap
-│   ├── animations/                            # Curated production 1080p60 MP4 animations (Sprints 1–11, 13–15)
+│   ├── animations/                            # Curated production 1080p60 MP4 animations (Sprints 1–15)
 │   ├── sprint_01_vectors_span/                # Sprint 1: Vectors, Linear Combinations & Span
 │   │   ├── README.md                          # Master companion guide
 │   │   ├── brief.md                           # Part 1: Geometric Consensus Brief
@@ -112,6 +113,12 @@ math_cs/
 │   │   ├── storyboard.md                      # Part 2: 4-Act Visual Storyboard
 │   │   ├── scene_spectral_rayleigh_cholesky.py # Part 3: Production 3D ManimCE script (ThreeDScene)
 │   │   └── tweaks_prompts.md                  # Part 4: Interactive Tweaks & Intuition Prompts
+│   ├── sprint_12_dynamical_systems_power/   # Sprint 12: Dynamical Systems, Power Iteration & Cayley-Hamilton
+│   │   ├── README.md                          # Master companion guide
+│   │   ├── brief.md                           # Part 1: Geometric Consensus Brief
+│   │   ├── storyboard.md                      # Part 2: 4-Act Visual Storyboard
+│   │   ├── scene_dynamical_systems_power.py   # Part 3: Production ManimCE script
+│   │   └── tweaks_prompts.md                  # Part 4: Interactive Tweaks & Intuition Prompts
 │   ├── sprint_13_svd_geometry/                # Sprint 13: SVD Geometry & Polar Decomposition
 │   │   ├── README.md                          # Master companion guide
 │   │   ├── brief.md                           # Part 1: Geometric Consensus Brief
@@ -130,7 +137,7 @@ math_cs/
 │       ├── storyboard.md                      # Part 2: 4-Act Visual Storyboard
 │       ├── scene_least_squares_ridge.py       # Part 3: Production ManimCE script
 │       └── tweaks_prompts.md                  # Part 4: Interactive Tweaks & Intuition Prompts
-├── tests/                                     # 1,114-test automated invariant & adversarial verification suite
+├── tests/                                     # 1,194-test automated invariant & adversarial verification suite
 │   ├── test_sprint01_invariants.py            # Sprint 1 invariant & AST tests
 │   ├── test_adversarial_sprint1.py            # Sprint 1 numerical stress tests
 │   ├── test_sprint02_invariants.py            # Sprint 2 invariant & AST tests
@@ -150,6 +157,7 @@ math_cs/
 │   ├── test_sprint09_invariants.py            # Sprint 9 determinants, PA=LU, Schur & slogdet tests
 │   ├── test_sprint10_invariants.py            # Sprint 10 eigenvalues, Wilkinson & Gershgorin disk tests
 │   ├── test_sprint11_invariants.py            # Sprint 11 Spectral Theorem, Rayleigh quotient & Cholesky tests
+│   ├── test_sprint12_invariants.py            # Sprint 12 dynamical systems, power iteration & Cayley-Hamilton tests
 │   ├── test_sprint13_invariants.py            # Sprint 13 SVD geometry, 4 subspaces & Polar decomposition tests
 │   ├── test_sprint14_invariants.py            # Sprint 14 Eckart-Young, Moore-Penrose A+ & rcond tests
 │   └── test_sprint15_invariants.py            # Sprint 15 OLS, Ridge SVD filter, KKT & stacked QR tests
@@ -161,7 +169,7 @@ math_cs/
 
 ## 1. Linear Algebra Curriculum
 
-> **Status**: Active Curriculum (Sprints 1–11, 13–15 Completed & Certified)  
+> **Status**: Active Curriculum (Sprints 1–15 Completed & Certified)  
 > **Primary References**:  
 > - *Mathematics for Machine Learning* (**MML** Ch. 2.4–2.7, Ch. 3–4, Ch. 10) — Deisenroth, Faisal, Ong (`/home/uni-kernel/brain/03_RESOURCES/Books/AI-ML/Mathematics/Mathematics for Machine Learning.pdf`)  
 > - *Introduction to Applied Linear Algebra* (**VMLS** Ch. 1, 5, 6, 7, 10) — Boyd, Vandenberghe (`/home/uni-kernel/brain/03_RESOURCES/Books/Applied mathematics/Algebra/VMLS.pdf`)  
@@ -310,6 +318,18 @@ Linear algebra operates through spatial transformations. We treat matrices not a
 
 ---
 
+### Sprint 12: Dynamical Systems, Power Iteration & Cayley–Hamilton
+- **Location**: [`linear_algebra/sprint_12_dynamical_systems_power/`](linear_algebra/sprint_12_dynamical_systems_power/) ([`README.md`](linear_algebra/sprint_12_dynamical_systems_power/README.md), [`brief.md`](linear_algebra/sprint_12_dynamical_systems_power/brief.md), [`storyboard.md`](linear_algebra/sprint_12_dynamical_systems_power/storyboard.md), [`scene_dynamical_systems_power.py`](linear_algebra/sprint_12_dynamical_systems_power/scene_dynamical_systems_power.py), [`tweaks_prompts.md`](linear_algebra/sprint_12_dynamical_systems_power/tweaks_prompts.md))
+- **References**: VMLS Ch. 9 | Murphy PML §7.4.6–7.4.7 | MML §4.2 | Kreyszig §8.2, §20.8
+- **Geometric Core**:
+  - Phase portrait swarm ($\mathbf{x}_{t+1} = A\mathbf{x}_t$) across 40 initial states snapping onto dominant eigenline $\operatorname{span}(\mathbf{v}_1)$.
+  - Power iteration $\mathbf{b}_{k+1} = A\mathbf{b}_k / \|A\mathbf{b}_k\|_2$ converging along $S^1$, followed by Hotelling deflation $A_2 = A - \lambda_1\mathbf{v}_1\mathbf{v}_1^\top$ isolating orthogonal $\mathbf{v}_2$.
+  - Cayley–Hamilton collapse ($p(A) = 0$) reducing $A^{100}$ and $A^{-1}$ into linear combinations of $\{I, A\}$.
+  - Spectral radius stability ($\rho(A) < 1$ vs $> 1$) and semilog convergence slope set by spectral gap $|\lambda_2/\lambda_1|$.
+  - **ML / GATE Bridge**: RNN/SSM vanishing-exploding gradients, PageRank teleportation gap, and $2\times 2$ Markov stationary / Cayley–Hamilton shortcuts.
+
+---
+
 ### Sprint 13: SVD Geometry ($A = U \Sigma V^\top$) & Polar Decomposition
 - **Location**: [`linear_algebra/sprint_13_svd_geometry/`](linear_algebra/sprint_13_svd_geometry/) ([`README.md`](linear_algebra/sprint_13_svd_geometry/README.md), [`brief.md`](linear_algebra/sprint_13_svd_geometry/brief.md), [`storyboard.md`](linear_algebra/sprint_13_svd_geometry/storyboard.md), [`scene_svd_geometry.py`](linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py), [`tweaks_prompts.md`](linear_algebra/sprint_13_svd_geometry/tweaks_prompts.md))
 - **References**: MML §4.5 | Murphy PML §7.5.1–7.5.4 | ILA Ch. 9
@@ -362,6 +382,7 @@ All production animations are rendered in full high-definition (1080p at 60 fps)
 | **09** | `DeterminantsLUBlocksScene` | 1080p60 (95.40s) | 5.52 MB | [`linear_algebra/animations/sprint_09_DeterminantsLUBlocksScene_1080p60.mp4`](linear_algebra/animations/sprint_09_DeterminantsLUBlocksScene_1080p60.mp4) |
 | **10** | `EigenvaluesCharacteristicScene` | 1080p60 (94.18s) | 5.50 MB | [`linear_algebra/animations/sprint_10_EigenvaluesCharacteristicScene_1080p60.mp4`](linear_algebra/animations/sprint_10_EigenvaluesCharacteristicScene_1080p60.mp4) |
 | **11** | `SpectralRayleighCholeskyScene` | 1080p60 (93.20s) | 5.44 MB | [`linear_algebra/animations/sprint_11_SpectralRayleighCholeskyScene_1080p60.mp4`](linear_algebra/animations/sprint_11_SpectralRayleighCholeskyScene_1080p60.mp4) |
+| **12** | `DynamicalSystemsPowerScene` | 1080p60 (93.95s) | 3.92 MB | [`linear_algebra/animations/sprint_12_DynamicalSystemsPowerScene_1080p60.mp4`](linear_algebra/animations/sprint_12_DynamicalSystemsPowerScene_1080p60.mp4) |
 | **13** | `SVDGeometryScene` | 1080p60 (91.30s) | 6.48 MB | [`linear_algebra/animations/sprint_13_SVDGeometryScene_1080p60.mp4`](linear_algebra/animations/sprint_13_SVDGeometryScene_1080p60.mp4) |
 | **14** | `EckartYoungPinvScene` | 1080p60 (94.70s) | 4.76 MB | [`linear_algebra/animations/sprint_14_EckartYoungPinvScene_1080p60.mp4`](linear_algebra/animations/sprint_14_EckartYoungPinvScene_1080p60.mp4) |
 | **15** | `LeastSquaresRidgeScene` | 1080p60 (92.40s) | 4.42 MB | [`linear_algebra/animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4`](linear_algebra/animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4) |
@@ -374,7 +395,7 @@ All production animations are rendered in full high-definition (1080p at 60 fps)
 # Activate project virtual environment
 source .venv/bin/activate
 
-# Run full 1,114-test invariant & adversarial suite across completed sprints
+# Run full 1,194-test invariant & adversarial suite across completed sprints
 pytest tests/ -v
 
 # Fast Preview Renders (480p15) — Interactive (-pql) or Headless (-ql)
@@ -389,6 +410,7 @@ manim -pql linear_algebra/sprint_08_orthogonal_matrices_rotations/scene_orthogon
 manim -pql linear_algebra/sprint_09_determinants_lu_blocks/scene_determinants_lu_blocks.py DeterminantsLUBlocksScene
 manim -pql linear_algebra/sprint_10_eigenvalues_characteristic/scene_eigenvalues_characteristic.py EigenvaluesCharacteristicScene
 manim -pql linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
+manim -pql linear_algebra/sprint_12_dynamical_systems_power/scene_dynamical_systems_power.py DynamicalSystemsPowerScene
 manim -pql linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -pql linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
 manim -pql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
@@ -396,6 +418,7 @@ manim -pql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridg
 manim -ql linear_algebra/sprint_09_determinants_lu_blocks/scene_determinants_lu_blocks.py DeterminantsLUBlocksScene
 manim -ql linear_algebra/sprint_10_eigenvalues_characteristic/scene_eigenvalues_characteristic.py EigenvaluesCharacteristicScene
 manim -ql linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
+manim -ql linear_algebra/sprint_12_dynamical_systems_power/scene_dynamical_systems_power.py DynamicalSystemsPowerScene
 manim -ql linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -ql linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
 manim -ql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
@@ -412,6 +435,7 @@ manim -qh linear_algebra/sprint_08_orthogonal_matrices_rotations/scene_orthogona
 manim -qh linear_algebra/sprint_09_determinants_lu_blocks/scene_determinants_lu_blocks.py DeterminantsLUBlocksScene
 manim -qh linear_algebra/sprint_10_eigenvalues_characteristic/scene_eigenvalues_characteristic.py EigenvaluesCharacteristicScene
 manim -qh linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
+manim -qh linear_algebra/sprint_12_dynamical_systems_power/scene_dynamical_systems_power.py DynamicalSystemsPowerScene
 manim -qh linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -qh linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
 manim -qh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
@@ -419,6 +443,7 @@ manim -qh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge
 manim -pqh linear_algebra/sprint_09_determinants_lu_blocks/scene_determinants_lu_blocks.py DeterminantsLUBlocksScene
 manim -pqh linear_algebra/sprint_10_eigenvalues_characteristic/scene_eigenvalues_characteristic.py EigenvaluesCharacteristicScene
 manim -pqh linear_algebra/sprint_11_spectral_rayleigh_cholesky/scene_spectral_rayleigh_cholesky.py SpectralRayleighCholeskyScene
+manim -pqh linear_algebra/sprint_12_dynamical_systems_power/scene_dynamical_systems_power.py DynamicalSystemsPowerScene
 manim -pqh linear_algebra/sprint_13_svd_geometry/scene_svd_geometry.py SVDGeometryScene
 manim -pqh linear_algebra/sprint_14_eckart_young_pinv/scene_eckart_young_pinv.py EckartYoungPinvScene
 manim -pqh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
@@ -443,13 +468,14 @@ manim -pqh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridg
 | **09** | **Determinants, $A=LU$, Blocks & `slogdet`** | Signed area/volume, $L$ shear vs $U$ scale, Schur complement, `slogdet` | MML §4.1, Murphy PML §7.3, ILA Ch. 7 | **Completed** |
 | **10** | **Eigenvalues, Characteristic Poly & Stability** | 360° radar, $(A-\lambda I)$ crush, complex/defective regimes, Wilkinson & QR | MML §4.2, Murphy PML §7.4, Kreyszig §8.1–8.2 | **Completed** |
 | **11** | **Spectral Theorem, Rayleigh & Cholesky** | Orthogonal eigenbasis, 3D quadratic forms, Courant–Fischer, $LL^\top$ + jitter | MML §4.2–4.4, Murphy PML §7.4, §7.6.3 | **Completed** |
+| **12** | **Dynamical Systems, Power & Cayley–Hamilton** | Phase portrait swarm, power iteration + deflation, $p(A)=0$, mixing gap | VMLS Ch. 9, Murphy PML §7.4.6–7.4.7, MML §4.2 | **Completed** |
 | **13** | **SVD Geometry ($A = U\Sigma V^\top$) & Polar ($QP$)** | Sphere-to-ellipsoid $V^\top \to \Sigma \to U$, 4 subspaces, 3D collapse, $A=QP$ | MML §4.5, Murphy PML §7.5, ILA Ch. 9 | **Completed** |
 | **14** | **Eckart–Young, Pseudo-Inverse & Conditioning** | Rank-1 outer-product sum, optimal $A_k$, LoRA, $A^+$, $\kappa_2(A)$ & `rcond` | MML §4.6, Murphy PML §7.5.3–7.5.5, VMLS §11.5 | **Completed** |
 | **15** | **Least Squares, Ridge & Constrained KKT** | Residual orthogonality, SVD filter $\phi_i(\lambda)$, KKT tangency, stacked QR | VMLS Ch. 12–16, Murphy PML §7.7.3 | **Completed** |
 
 ---
 
-## 2. Master Study Guide: How to Study Sprints 1–11, 13–15
+## 2. Master Study Guide: How to Study Sprints 1–15
 
 To achieve 90%+ geometric and analytical mastery across GATE CS/DA and Frontier ML, study each sprint using this **5-Phase Active Loop** rather than passively reading textbooks or watching videos:
 
