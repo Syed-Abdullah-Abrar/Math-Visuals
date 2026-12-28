@@ -16,11 +16,12 @@ Intuitive, first-principles repository combining geometric visualizations, forma
    - [Sprint 6: Orthogonal Projections onto Lines & Subspaces](#sprint-6-orthogonal-projections-onto-1d-lines--k-d-subspaces)
    - [Sprint 7: Gram-Schmidt Orthonormalization & $QR$ Decomposition](#sprint-7-gram-schmidt-orthonormalization--qr-decomposition)
    - [Sprint 8: Orthogonal Matrices, Rotations ($SO(n)$) & Givens/Householder](#sprint-8-orthogonal-matrices-rotations-son--givenshouseholder)
+   - [Sprint 15: Least Squares, Ridge Regularization & Constrained KKT Systems](#sprint-15-least-squares-ridge-regularization--constrained-kkt-systems)
    - [Curated 1080p60 Production Animations](#curated-1080p60-production-animations)
    - [Key Concepts & Geometric Insights Across Sprints 5–8](#key-concepts--geometric-insights-across-sprints-58)
    - [Render & Verification Quickstart](#render--verification-quickstart)
    - [Curriculum Roadmap](#curriculum-roadmap)
-3. [Master Study Guide: How to Study Sprints 1–8](#2-master-study-guide-how-to-study-sprints-18)
+3. [Master Study Guide: How to Study Sprints 1–8, 15](#2-master-study-guide-how-to-study-sprints-18-15)
 4. [Scratchpad & Prototyping](#3-scratchpad--prototyping)
 5. [Foundational Philosophy & Blueprint](#4-foundational-philosophy--blueprint)
    - [Part 1: The Core Philosophy (The Unified Field)](#part-1-the-core-philosophy-the-unified-field)
@@ -39,7 +40,7 @@ math_cs/
 ├── .gitignore                                 # Python, virtualenv, and Manim cache rules
 ├── linear_algebra/                            # 3Blue1Brown-modeled Geometric Linear Algebra curriculum
 │   ├── README.md                              # Curriculum module index & sprint roadmap
-│   ├── animations/                            # Curated production 1080p60 MP4 animations (Sprints 1–8)
+│   ├── animations/                            # Curated production 1080p60 MP4 animations (Sprints 1–8, 15)
 │   ├── sprint_01_vectors_span/                # Sprint 1: Vectors, Linear Combinations & Span
 │   │   ├── README.md                          # Master companion guide
 │   │   ├── brief.md                           # Part 1: Geometric Consensus Brief
@@ -82,13 +83,19 @@ math_cs/
 │   │   ├── storyboard.md                      # Part 2: 4-Act Visual Storyboard
 │   │   ├── scene_gram_schmidt_qr.py           # Part 3: Production 3D ManimCE script (ThreeDScene)
 │   │   └── tweaks_prompts.md                  # Part 4: Interactive Tweaks & Intuition Prompts
-│   └── sprint_08_orthogonal_matrices_rotations/# Sprint 8: Orthogonal Matrices, Rotations SO(n) & Givens/Householder
+│   ├── sprint_08_orthogonal_matrices_rotations/# Sprint 8: Orthogonal Matrices, Rotations SO(n) & Givens/Householder
+│   │   ├── README.md                          # Master companion guide
+│   │   ├── brief.md                           # Part 1: Geometric Consensus Brief
+│   │   ├── storyboard.md                      # Part 2: 4-Act Visual Storyboard
+│   │   ├── scene_orthogonal_matrices_rotations.py # Part 3: Production ManimCE script
+│   │   └── tweaks_prompts.md                  # Part 4: Interactive Tweaks & Intuition Prompts
+│   └── sprint_15_least_squares_ridge/         # Sprint 15: Least Squares, Ridge Regularization & Constrained KKT
 │       ├── README.md                          # Master companion guide
 │       ├── brief.md                           # Part 1: Geometric Consensus Brief
 │       ├── storyboard.md                      # Part 2: 4-Act Visual Storyboard
-│       ├── scene_orthogonal_matrices_rotations.py # Part 3: Production ManimCE script
+│       ├── scene_least_squares_ridge.py       # Part 3: Production ManimCE script
 │       └── tweaks_prompts.md                  # Part 4: Interactive Tweaks & Intuition Prompts
-├── tests/                                     # 587-test automated invariant & adversarial verification suite
+├── tests/                                     # 667-test automated invariant & adversarial verification suite
 │   ├── test_sprint01_invariants.py            # Sprint 1 invariant & AST tests
 │   ├── test_adversarial_sprint1.py            # Sprint 1 numerical stress tests
 │   ├── test_sprint02_invariants.py            # Sprint 2 invariant & AST tests
@@ -104,7 +111,8 @@ math_cs/
 │   ├── test_sprint07_invariants.py            # Sprint 7 QR decomposition & span invariance tests
 │   ├── test_adversarial_sprint7.py            # Sprint 7 CGS vs MGS drift & Lauchli matrix stress tests
 │   ├── test_sprint08_invariants.py            # Sprint 8 isometry & Cartan-Dieudonné theorem tests
-│   └── test_adversarial_sprint8.py            # Sprint 8 3D non-commutativity & Householder sign tests
+│   ├── test_adversarial_sprint8.py            # Sprint 8 3D non-commutativity & Householder sign tests
+│   └── test_sprint15_invariants.py            # Sprint 15 OLS, Ridge SVD filter, KKT & stacked QR tests
 └── scratchpad_codes/                          # Prototyping & numerical verification scripts
     └── matrix_expansion.py                    # Quadratic form expansions (symmetric vs general)
 ```
@@ -113,7 +121,7 @@ math_cs/
 
 ## 1. Linear Algebra Curriculum
 
-> **Status**: Active Curriculum (Sprints 1–4 Completed & Certified)  
+> **Status**: Active Curriculum (Sprints 1–8, 15 Completed & Certified)  
 > **Primary References**:  
 > - *Mathematics for Machine Learning* (**MML** Ch. 2.4–2.7, Ch. 3–4, Ch. 10) — Deisenroth, Faisal, Ong (`/home/uni-kernel/brain/03_RESOURCES/Books/AI-ML/Mathematics/Mathematics for Machine Learning.pdf`)  
 > - *Introduction to Applied Linear Algebra* (**VMLS** Ch. 1, 5, 6, 7, 10) — Boyd, Vandenberghe (`/home/uni-kernel/brain/03_RESOURCES/Books/Applied mathematics/Algebra/VMLS.pdf`)  
@@ -226,20 +234,33 @@ Linear algebra operates through spatial transformations. We treat matrices not a
 
 ---
 
+### Sprint 15: Least Squares, Ridge Regularization & Constrained KKT Systems
+- **Location**: [`linear_algebra/sprint_15_least_squares_ridge/`](linear_algebra/sprint_15_least_squares_ridge/) ([`README.md`](linear_algebra/sprint_15_least_squares_ridge/README.md), [`brief.md`](linear_algebra/sprint_15_least_squares_ridge/brief.md), [`storyboard.md`](linear_algebra/sprint_15_least_squares_ridge/storyboard.md), [`scene_least_squares_ridge.py`](linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py), [`tweaks_prompts.md`](linear_algebra/sprint_15_least_squares_ridge/tweaks_prompts.md))
+- **References**: VMLS Ch. 12–16 | Murphy PML §7.7.3, §11.3 | Strang ILA Ch. 4.3
+- **Geometric Core**:
+  - Data fitting as orthogonal projection $\hat{\mathbf{y}} = P_{\mathcal{C}(A)}\mathbf{y}$ ($A^\top \mathbf{r} = \mathbf{0}$), contrasting $d=1, 3, 9$ polynomial fits and Runge overfitting oscillation.
+  - Ridge regularization $\mathbf{w}(\lambda) = (A^\top A + \lambda I)^{-1}A^\top \mathbf{y}$ animated across $\log_{10}\lambda \in [-6, 2]$, linking the Pareto L-curve to SVD spectral filter bars $\phi_i(\lambda) = \frac{\sigma_i^2}{\sigma_i^2 + \lambda}$.
+  - Constrained least squares $C\mathbf{w} = \mathbf{d}$ derived geometrically from elliptical level-set tangency ($\nabla f(\mathbf{w}^*) + C^\top \boldsymbol{\nu}^* = \mathbf{0}$) into the KKT saddle-point block matrix.
+  - Vandermonde conditioning stress test ($\kappa(A) > 10^7$): normal equations squaring $\kappa(A^\top A) > 10^{14}$ vs. the VMLS stacked-matrix QR trick.
+  - **ML / GATE Bridge**: Weight decay spectral damping, effective degrees of freedom $\operatorname{df}(\lambda) = \sum \phi_i(\lambda)$, and GATE DA hat-matrix / KKT optimality shortcuts.
+
+---
+
 ## Curated 1080p60 Production Animations
 
 All production animations are rendered in full high-definition (1080p at 60 fps) and organized in [`linear_algebra/animations/`](linear_algebra/animations/):
 
-| Sprint | Scene Name | Resolution / FPS | Animation File Link |
-|---|---|---|---|
-| **01** | `VectorSpanScene` | 1080p60 (30.0s) | [`linear_algebra/animations/sprint_01_VectorSpanScene_1080p60.mp4`](linear_algebra/animations/sprint_01_VectorSpanScene_1080p60.mp4) |
-| **02** | `LinearMappingsScene` | 1080p60 (38.5s) | [`linear_algebra/animations/sprint_02_LinearMappingsScene_1080p60.mp4`](linear_algebra/animations/sprint_02_LinearMappingsScene_1080p60.mp4) |
-| **03** | `ColumnNullSpaceScene` | 1080p60 (48.0s) | [`linear_algebra/animations/sprint_03_ColumnNullSpaceScene_1080p60.mp4`](linear_algebra/animations/sprint_03_ColumnNullSpaceScene_1080p60.mp4) |
-| **04** | `ChangeOfBasisScene` | 1080p60 (44.5s) | [`linear_algebra/animations/sprint_04_ChangeOfBasisScene_1080p60.mp4`](linear_algebra/animations/sprint_04_ChangeOfBasisScene_1080p60.mp4) |
-| **05** | `NormsInnerProductsScene` | 1080p60 (45.0s) | [`linear_algebra/animations/sprint_05_NormsInnerProductsScene_1080p60.mp4`](linear_algebra/animations/sprint_05_NormsInnerProductsScene_1080p60.mp4) |
-| **06** | `OrthogonalProjectionsScene` | 1080p60 (49.0s) | [`linear_algebra/animations/sprint_06_OrthogonalProjectionsScene_1080p60.mp4`](linear_algebra/animations/sprint_06_OrthogonalProjectionsScene_1080p60.mp4) |
-| **07** | `GramSchmidtQRScene` | 1080p60 (52.0s) | [`linear_algebra/animations/sprint_07_GramSchmidtQRScene_1080p60.mp4`](linear_algebra/animations/sprint_07_GramSchmidtQRScene_1080p60.mp4) |
-| **08** | `OrthogonalRotationsScene` | 1080p60 (46.0s) | [`linear_algebra/animations/sprint_08_OrthogonalRotationsScene_1080p60.mp4`](linear_algebra/animations/sprint_08_OrthogonalRotationsScene_1080p60.mp4) |
+| Sprint | Scene Name | Resolution / FPS | Size | Animation File Link |
+|---|---|---|---|---|
+| **01** | `VectorSpanScene` | 1080p60 (55.40s) | 3.77 MB | [`linear_algebra/animations/sprint_01_VectorSpanScene_1080p60.mp4`](linear_algebra/animations/sprint_01_VectorSpanScene_1080p60.mp4) |
+| **02** | `LinearMappingsScene` | 1080p60 (40.10s) | 3.92 MB | [`linear_algebra/animations/sprint_02_LinearMappingsScene_1080p60.mp4`](linear_algebra/animations/sprint_02_LinearMappingsScene_1080p60.mp4) |
+| **03** | `ColumnNullSpaceScene` | 1080p60 (24.40s) | 3.80 MB | [`linear_algebra/animations/sprint_03_ColumnNullSpaceScene_1080p60.mp4`](linear_algebra/animations/sprint_03_ColumnNullSpaceScene_1080p60.mp4) |
+| **04** | `ChangeOfBasisScene` | 1080p60 (55.60s) | 3.30 MB | [`linear_algebra/animations/sprint_04_ChangeOfBasisScene_1080p60.mp4`](linear_algebra/animations/sprint_04_ChangeOfBasisScene_1080p60.mp4) |
+| **05** | `NormsInnerProductsScene` | 1080p60 (60.20s) | 3.93 MB | [`linear_algebra/animations/sprint_05_NormsInnerProductsScene_1080p60.mp4`](linear_algebra/animations/sprint_05_NormsInnerProductsScene_1080p60.mp4) |
+| **06** | `OrthogonalProjectionsScene` | 1080p60 (69.65s) | 6.53 MB | [`linear_algebra/animations/sprint_06_OrthogonalProjectionsScene_1080p60.mp4`](linear_algebra/animations/sprint_06_OrthogonalProjectionsScene_1080p60.mp4) |
+| **07** | `GramSchmidtQRScene` | 1080p60 (43.90s) | 2.36 MB | [`linear_algebra/animations/sprint_07_GramSchmidtQRScene_1080p60.mp4`](linear_algebra/animations/sprint_07_GramSchmidtQRScene_1080p60.mp4) |
+| **08** | `OrthogonalRotationsScene` | 1080p60 (57.75s) | 4.05 MB | [`linear_algebra/animations/sprint_08_OrthogonalRotationsScene_1080p60.mp4`](linear_algebra/animations/sprint_08_OrthogonalRotationsScene_1080p60.mp4) |
+| **15** | `LeastSquaresRidgeScene` | 1080p60 (92.40s) | 4.42 MB | [`linear_algebra/animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4`](linear_algebra/animations/sprint_15_LeastSquaresRidgeScene_1080p60.mp4) |
 
 ---
 
@@ -249,10 +270,10 @@ All production animations are rendered in full high-definition (1080p at 60 fps)
 # Activate project virtual environment
 source .venv/bin/activate
 
-# Run full 587-test invariant & adversarial suite across Sprints 1–8
+# Run full 667-test invariant & adversarial suite across completed sprints
 pytest tests/ -v
 
-# Fast Preview Renders (480p15) — Master Combined Scenes
+# Fast Preview Renders (480p15) — Interactive (-pql) or Headless (-ql)
 manim -pql linear_algebra/sprint_01_vectors_span/scene_vectors_span.py VectorSpanScene
 manim -pql linear_algebra/sprint_02_linear_mappings/scene_linear_mappings.py LinearMappingsScene
 manim -pql linear_algebra/sprint_03_column_null_space/scene_column_null_space.py ColumnNullSpaceScene
@@ -261,8 +282,11 @@ manim -pql linear_algebra/sprint_05_norms_inner_products/scene_norms_inner_produ
 manim -pql linear_algebra/sprint_06_orthogonal_projections/scene_orthogonal_projections.py OrthogonalProjectionsScene
 manim -pql linear_algebra/sprint_07_gram_schmidt_qr/scene_gram_schmidt_qr.py GramSchmidtQRScene
 manim -pql linear_algebra/sprint_08_orthogonal_matrices_rotations/scene_orthogonal_matrices_rotations.py OrthogonalRotationsScene
+manim -pql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
+# Headless 480p15 variant (use -ql instead of -pql):
+manim -ql linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
 
-# Production High-Definition Renders (1080p60 Headless)
+# Production High-Definition Renders (1080p60) — Interactive (-pqh) or Headless (-qh)
 manim -qh linear_algebra/sprint_01_vectors_span/scene_vectors_span.py VectorSpanScene
 manim -qh linear_algebra/sprint_02_linear_mappings/scene_linear_mappings.py LinearMappingsScene
 manim -qh linear_algebra/sprint_03_column_null_space/scene_column_null_space.py ColumnNullSpaceScene
@@ -271,6 +295,9 @@ manim -qh linear_algebra/sprint_05_norms_inner_products/scene_norms_inner_produc
 manim -qh linear_algebra/sprint_06_orthogonal_projections/scene_orthogonal_projections.py OrthogonalProjectionsScene
 manim -qh linear_algebra/sprint_07_gram_schmidt_qr/scene_gram_schmidt_qr.py GramSchmidtQRScene
 manim -qh linear_algebra/sprint_08_orthogonal_matrices_rotations/scene_orthogonal_matrices_rotations.py OrthogonalRotationsScene
+manim -qh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
+# Interactive 1080p60 variant (use -pqh instead of -qh):
+manim -pqh linear_algebra/sprint_15_least_squares_ridge/scene_least_squares_ridge.py LeastSquaresRidgeScene
 ```
 
 ---
@@ -287,10 +314,11 @@ manim -qh linear_algebra/sprint_08_orthogonal_matrices_rotations/scene_orthogona
 | **06** | **Orthogonal Projections onto Lines & Subspaces** | Distance bowl minimization, $P = A(A^\top A)^{-1}A^\top$, Pythagoras split | MML §3.8, ILA Ch. 3, 6, VMLS Ch. 11–12 | **Completed** |
 | **07** | **Gram-Schmidt Orthonormalization & $QR$** | Sequential shadow stripping in 3D, $A = QR$, volume conservation $\prod R_{ii}$ | MML §3.8.3, VMLS Ch. 5.4, 10.4, Kreyszig §20.9 | **Completed** |
 | **08** | **Orthogonal Matrices & Rotations ($SO(n)$)** | Rigid isometries, proper vs improper reflections, Cartan–Dieudonné, RoPE | MML §3.9, ILA Ch. 6, Kreyszig §8.3 | **Completed** |
+| **15** | **Least Squares, Ridge & Constrained KKT** | Residual orthogonality, SVD filter $\phi_i(\lambda)$, KKT tangency, stacked QR | VMLS Ch. 12–16, Murphy PML §7.7.3 | **Completed** |
 
 ---
 
-## 2. Master Study Guide: How to Study Sprints 1–8
+## 2. Master Study Guide: How to Study Sprints 1–8, 15
 
 To achieve 90%+ geometric and analytical mastery across GATE CS/DA and Frontier ML, study each sprint using this **5-Phase Active Loop** rather than passively reading textbooks or watching videos:
 
